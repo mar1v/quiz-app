@@ -15,14 +15,12 @@ export function ResultPage() {
   const state = location.state as LocationState | null;
   const [savedToAlgolia, setSavedToAlgolia] = useState(false);
 
-  // Всі useEffect мають бути перед будь-яким return
   useEffect(() => {
     if (!state) {
       navigate("/");
     }
   }, [state, navigate]);
 
-  // Обчислюємо дані тільки якщо state існує
   const { answers = {}, steps = [] } = state || {};
 
   let correctCount = 0;
@@ -45,7 +43,6 @@ export function ResultPage() {
   const scorePercentage =
     totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
 
-  // Зберігаємо результат в Algolia
   useEffect(() => {
     if (state && !savedToAlgolia && totalQuestions > 0) {
       saveQuizResult({
@@ -61,7 +58,6 @@ export function ResultPage() {
     }
   }, [state, savedToAlgolia, scorePercentage, answers, totalQuestions]);
 
-  // Тепер можна використовувати return після всіх hooks
   if (!state) {
     return (
       <div className="result-loading">
